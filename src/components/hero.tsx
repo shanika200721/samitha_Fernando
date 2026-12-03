@@ -106,7 +106,7 @@ export function Hero() {
               <Letters text="Fernando" from={4} />
             </h1>
             <p className="fade mt-5 max-w-[30rem] text-mist sm:text-lg lg:text-xl">
-              Mathematics for grades 6 to 11, in Sinhala and English medium. In class at Kiribathgoda, or online.
+              උත්සාහයට Maths සහය ....
             </p>
             <div className="fade mt-6 flex flex-wrap gap-2 sm:gap-3">
               <a className="btn btn-sun max-sm:!px-4" href={wa("Hello Sir, I would like to join your mathematics class.")}>
