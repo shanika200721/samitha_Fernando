@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+/*
+ STYLE RULES
+ Story:   one curve. The parabola on the whiteboard is the flight of a cricket ball.
+ Colour:  night navy + cool white. ONE accent: floodlight yellow, used as full blocks.
+ Type:    Gemunu Libre (headlines), Yaldevi (text). Both carry Sinhala.
+ Motion:  one thing moves at a time. The ball moves, text holds still.
+ Motion:  always on. <html data-still> gives a still version if ever needed.
+*/
+
+@theme {
+  --color-ink: #0a1636;
+  --color-ink-2: #14244f;
+  --color-paper: #f1f4fa;
+  --color-line: #c6cfe2;
+  --color-mute: #4c5a7d;
+  --color-mist: #b7c4e4;
+  --color-sun: #ffc61a;
+  --font-display: var(--font-gemunu), sans-serif;
+  --font-sans: var(--font-yaldevi), sans-serif;
+}
+
+html { scroll-padding-top: 4rem; }
+body { background: var(--color-ink); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; font-weight: 500; line-height: 1.6; overflow-x: clip; }
+::selection { background: var(--color-sun); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 3px; }
+.on-paper :focus-visible { outline-color: var(--color-ink); }
+
+@layer components {
+  .skip { position: fixed; left: 1rem; top: -5rem; z-index: 100; background: var(--color-sun); padding: .75rem 1rem; }
+  .skip:focus { top: 1rem; }
+  .wrap { width: min(100% - 2.5rem, 82rem); margin-inline: auto; }
+  .h-xl { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; line-height: .88; letter-spacing: .005em; font-size: clamp(3.1rem, 8.2vw, 7.5rem); text-wrap: balance; }
+  .h-md { font-family: var(--font-display); font-weight: 700; line-height: 1.05; font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+  .num { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .5rem 1.6rem; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .btn-sun { background-color: var(--color-sun); color: var(--color-ink); }
+  .btn-ink { background-color: var(--color-ink); color: #fff; }
+  .btn-ghost { border: 2px solid currentColor; }
+  .link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; font-weight: 700; }
+  .field { width: 100%; min-height: 3.25rem; border: 2px solid var(--color-mute); background: #fff; padding: .75rem 1rem; }
+  .graph { background-image: linear-gradient(to right, rgb(183 196 228 / .09) 1px, transparent 1px), linear-gradient(to bottom, rgb(183 196 228 / .09) 1px, transparent 1px); background-size: 4rem 4rem; }
+}
+
+/* Sliders */
+input[type="range"] { appearance: none; width: 100%; height: 2.75rem; background: transparent; cursor: grab; touch-action: pan-y; }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; background: var(--color-mist); }
+input[type="range"]::-moz-range-track { height: 4px; background: var(--color-mist); }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 2rem; height: 2rem; margin-top: -14px; border-radius: 50%; background: var(--color-sun); border: 0; }
+input[type="range"]::-moz-range-thumb { width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-sun); border: 0; }
+
+/* ------------------------------------------------------------------
+   MOTION
+   Plain rules below are the final, still state.
+   Everything that moves sits under html:not([data-still]).
+   ------------------------------------------------------------------ */
+
+.mask { display: inline-block; overflow: clip; padding: .14em .03em .1em; margin: -.14em -.03em -.1em; vertical-align: bottom; }
+.up { display: inline-block; }
+.blinds { position: relative; overflow: clip; }
+.slats, .curtain, .beams { display: none; }
+.reel-view { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.reel-item { scroll-snap-align: center; }
+.progress { transform-origin: 0 50%; }
+
+/* Hero, inside the curve */
+.inside { background: var(--color-sun); padding: 5rem 1.25rem; }
+.inside-list { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 2rem; }
+html[data-still] .inside-list span { transform: none !important; }
+.topic { display: block; background: var(--color-ink); color: #fff; padding: .3em .8em .35em; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.05rem, 2vw, 1.8rem); white-space: nowrap; }
+
+/* Parabola edge between sections */
+.arc { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 11vw; transform-origin: 50% 100%; transform: scaleY(.5); pointer-events: none; }
+
+.orbits { position: absolute; pointer-events: none; }
+
+/* Hold button */
+.hold { position: relative; display: grid; place-items: center; width: 9.5rem; height: 9.5rem; margin: 1.5rem auto 0; border-radius: 50%; background: var(--color-sun); color: var(--color-ink); font-weight: 700; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .6s cubic-bezier(.34,1.56,.64,1); }
+.hold[data-on] { transform: scale(.86); }
+
+/* Joining steps */
+.step { position: absolute; }
+.step-n { position: absolute; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; translate: -50% -50%; border-radius: 50%; background: var(--color-line); font-size: 1.7rem; font-weight: 700; transition: background-color .3s, transform .5s cubic-bezier(.34,1.56,.64,1); }
+.step-t { position: absolute; left: 3rem; width: min(17rem, 68vw); translate: 0 -1.1rem; opacity: .45; transition: opacity .4s; }
+.step[data-on] .step-n { background: var(--color-sun); transform: scale(1.18); }
+.step[data-on] .step-t { opacity: 1; }
+
+/* Six! */
+.six { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; line-height: 1; font-size: clamp(5rem, 19vw, 16rem); color: var(--color-sun); }
+
+/* Buttons fill from the left */
+.btn { background-size: 0% 100%; background-repeat: no-repeat; background-image: linear-gradient(var(--fill, #fff), var(--fill, #fff)); }
+.btn-ink { --fill: var(--color-sun); }
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { background-size: 100% 100%; color: var(--color-ink); }
+  .blinds img { transition: scale .9s cubic-bezier(.2,.8,.2,1); }
+  html:not([data-still]) .blinds:hover img { scale: 1.05; }
+}
+
+html:not([data-still]) {
+  .btn { transition: transform .2s, background-size .45s cubic-bezier(.7,0,.3,1), color .3s; }
+
+  /* Opening: curve drawn, curtain lifts in steps */
+  .curtain { display: block; position: fixed; inset: 0; z-index: 90; pointer-events: none; animation: gone 0s 2.1s both; }
+  .curtain i { position: absolute; top: 0; bottom: 0; left: calc(var(--i) * 20%); width: calc(20% + 1px); background: var(--color-sun); animation: lift .75s cubic-bezier(.7,0,.3,1) calc(1.05s + var(--i) * 70ms) both; }
+  .curtain svg { position: absolute; inset: 0; margin: auto; width: min(60vw, 26rem); animation: fade-out .25s 1s both; }
+  .curtain path { stroke-dasharray: 1; animation: draw .95s cubic-bezier(.6,0,.2,1) both; }
+
+  /* Hero */
+  .dome { transform-origin: 500px 1000px; animation: rise 1s cubic-bezier(.2,.8,.2,1) 1.25s both; }
+  .man { animation: man 1s cubic-bezier(.2,.9,.2,1) 1.5s both; }
+  .man img { translate: calc(-50% + var(--mx, 0) * -22px) calc(var(--my, 0) * -10px); transition: translate .5s ease-out; --tw-translate-x: 0; }
+  .hero-text .up { animation: climb .85s cubic-bezier(.2,.8,.2,1) calc(1.35s + var(--i) * 80ms) both; }
+  .hero-text .fade { animation: fade-in .8s ease-out 2s both; }
+  .hero { height: 320svh; }
+  .hero-stick { position: sticky; top: 0; height: 100svh; min-height: 35rem; }
+  .inside { position: absolute; inset: 0; display: grid; place-content: center; background: none; padding: 0; pointer-events: none; }
+  .inside-list { position: absolute; inset: 0; display: block; margin: 0; }
+  .inside-item { position: absolute; transform: translateX(var(--x)); }
+  .topic { translate: calc(var(--mx, 0) * var(--depth) * 1.6px) calc(var(--my, 0) * var(--depth) * 1.6px); transition: translate .6s ease-out; animation: bob 5s ease-in-out calc(var(--i) * -.9s) infinite alternate; }
+
+  /* Floodlights */
+  .beams { display: block; position: absolute; inset: 0; overflow: clip; mask-image: linear-gradient(transparent, #000 14rem); pointer-events: none; }
+  .beams i { position: absolute; top: -12%; left: var(--l); width: 46vw; min-width: 20rem; margin-left: -10vw; height: 135%; transform-origin: 50% 0; background: linear-gradient(to bottom, rgb(255 244 207 / .34), transparent 80%); mask-image: conic-gradient(from 166deg at 50% 0, transparent, #000 14deg, transparent 28deg); animation: sway 9s ease-in-out infinite alternate; }
+  .beams i:nth-child(1) { --l: 2%; --a: -30deg; --b: -4deg; }
+  .beams i:nth-child(2) { --l: 38%; --a: 14deg; --b: -18deg; animation-duration: 12s; }
+  .beams i:nth-child(3) { --l: 74%; --a: 6deg; --b: 32deg; animation-duration: 10s; }
+
+  /* Class card */
+  .float { animation: bob 4.5s ease-in-out infinite alternate; }
+  .sheen { overflow: clip; }
+  .sheen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .2) 50%, transparent 60%); animation: sheen 6s ease-in-out infinite; }
+
+  .spin { animation: spin var(--s) linear infinite var(--w); }
+  .hold::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--color-sun); animation: ping 2s ease-out infinite; }
+  .hold[data-on]::before { animation: none; opacity: 0; }
+  .six { animation: six 2s cubic-bezier(.34,1.56,.64,1) both; }
+}
+
+/* Things that wait for scroll. Only hidden when scripts can bring them back. */
+@media (scripting: enabled) {
+  html:not([data-still]) {
+    .slats { display: block; position: absolute; inset: -1px; pointer-events: none; }
+    .slats i { position: absolute; top: 0; bottom: 0; left: calc(var(--i) * 20%); width: calc(20% + 1px); background: var(--cover); transform-origin: 50% 0; transition: transform .85s cubic-bezier(.7,0,.3,1) calc(var(--i) * 90ms); }
+    [data-in] > .slats i { transform: scaleY(0); }
+
+    [data-r] .up { transition: transform .85s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 80ms); }
+    [data-r]:not([data-in]) .up { transform: translateY(125%); }
+
+    .row { position: relative; transition: opacity .6s, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 90ms); }
+    [data-r]:not([data-in]) .row { opacity: 0; transform: translateY(2rem); }
+  }
+}
+
+/* Driven by the scroll position itself. Browsers without it show the final state. */
+@supports (animation-timeline: view()) {
+  html:not([data-still]) {
+    .progress { animation: grow linear both; animation-timeline: scroll(root); }
+    .open { animation: open linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+    .open img { animation: settle linear both; animation-timeline: view(); }
+    .drift { animation: drift linear both; animation-timeline: view(); }
+    .arc { animation: flatten linear both; animation-timeline: view(); animation-range: entry 0% cover 85%; }
+    .push { animation: settle linear both; animation-timeline: view(); }
+  }
+}
+
+@media (min-width: 1024px) {
+  html:not([data-still]) {
+    .reel { height: 360vh; }
+    .reel-stick { position: sticky; top: 0; height: 100svh; overflow: clip; }
+    .reel-view { overflow: visible; }
+    .reel-track { transform: translate3d(var(--reel-x, 0px), 0, 0); }
+    .reel-frame img { width: 116%; max-width: none; transform: translateX(calc(var(--reel-p, 0) * -13.7%)); }
+  }
+}
+
+@keyframes gone { to { visibility: hidden; } }
+@keyframes lift { to { transform: translateY(-101%); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; transform: translateY(1rem); } }
+@keyframes climb { from { transform: translateY(125%); } }
+@keyframes rise { from { transform: scaleY(0); } }
+@keyframes man { from { transform: translateY(100%); } }
+@keyframes sway { from { transform: rotate(var(--a)); } to { transform: rotate(var(--b)); } }
+@keyframes bob { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+@keyframes sheen { 0%, 55% { transform: translateX(-100%); } 90%, 100% { transform: translateX(100%); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(1.55); opacity: 0; } }
+@keyframes six { 0% { transform: scale(.2) rotate(-8deg); opacity: 0; } 30% { transform: none; opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes open { from { clip-path: inset(14% 22% 14% 22%); } to { clip-path: inset(0); } }
+@keyframes settle { from { scale: 1.22; } to { scale: 1; } }
+@keyframes drift { from { transform: translateY(var(--d, 40px)) rotate(var(--t, 0deg)); } 50% { transform: none; } to { transform: translateY(calc(var(--d, 40px) * -1)); } }
+@keyframes flatten { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+
+.orbits { right: -14rem; top: 3rem; width: 44rem; opacity: .9; }
+@media (max-width: 1023px) { .orbits { right: -11rem; top: auto; bottom: 7rem; width: 24rem; } }
