@@ -38,8 +38,8 @@ export default function Home() {
                   the University of Colombo, and now owns and teaches at Maxicon Institute in Kiribathgoda.
                 </p>
                 <p>
-                  His students are in grades 6 to 11, on the road to the O/L exam. They learn in Sinhala or English, in
-                  the classroom or online.
+                  His students are in grades 6 to 11, on the road to the O/L exam. They learn in Sinhala and English, in
+                  the classroom and online.
                 </p>
               </div>
             </div>
@@ -80,7 +80,7 @@ export default function Home() {
               <a className="link mt-2 inline-block py-2" href={contact.maxicon}>
                 Maxicon on Facebook
               </a>
-              <h3 className="h-md mt-9">OnlineAccounting.lk</h3>
+              <h3 className="h-md mt-9">Online Accounting.lk</h3>
               <p className="mt-2 max-w-[34rem] text-lg">Member of the organisation.</p>
             </div>
           </div>
@@ -251,7 +251,7 @@ export default function Home() {
             <div className="px-5 py-20 lg:px-20">
               <Title>And then, quiet</Title>
               <p className="mt-6 max-w-[26rem] text-lg text-mist">
-                Kiri Vehera, Kataragama. Flowers, a white shirt and a few minutes without a timetable.
+                Kiri Vehera Kataragama, few minutes without a timetable.
               </p>
             </div>
           </div>
@@ -308,9 +308,7 @@ export default function Home() {
                   <a className="link inline-block py-1 text-white" href="https://ceylontechlabs.duckdns.org/" target="_blank" rel="noopener">
                     CeylonTech Labs
                   </a>{" "}
-                  <a className="inline-block py-1 hover:text-white" href="tel:+94705584634">
-                    [+94 70 558 4634]
-                  </a>
+                  
                 </p>
               </div>
               <a href="#top" className="py-2 hover:text-white">Back to the top</a>
